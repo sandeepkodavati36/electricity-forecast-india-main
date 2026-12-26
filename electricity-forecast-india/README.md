@@ -13,6 +13,8 @@
 
 This project forecasts **monthly household electricity bills** for major Indian states from **2025 to 2027** using machine learning and time series models. It includes full exploratory data analysis, feature engineering, model training, forecast generation, and an interactive dashboard built with `ipywidgets` — all running inside Google Colab.
 
+> **Data notice:** The notebook generates simulated electricity-bill data; it does not use observed household billing records. Forecasts and evaluation scores therefore describe this simulation only and should not be treated as real-world estimates.
+
 ---
 
 ## 🗺️ States Covered
@@ -37,7 +39,7 @@ This project forecasts **monthly household electricity bills** for major Indian 
 | **Random Forest** | Ensemble of decision trees with lag + seasonal features |
 | **XGBoost** | Gradient boosting with cyclical month encoding |
 | **SARIMA** | Seasonal ARIMA — captures monthly seasonality (period=12) |
-| **Ensemble** | Weighted average of all three models (best accuracy) |
+| **Ensemble** | Average of Random Forest and XGBoost predictions |
 
 ---
 
@@ -164,11 +166,7 @@ SELECTED_MODEL = 'ensemble'     # ensemble / rf / xgb / sarima
 
 ## 🏆 Model Performance (Test Set)
 
-| Model | MAE (₹) | RMSE (₹) | R² | MAPE (%) |
-|-------|---------|----------|-----|----------|
-| Random Forest | ~28 | ~35 | ~0.98 | ~3.2 |
-| XGBoost | ~25 | ~32 | ~0.99 | ~2.9 |
-| **Ensemble** | **~22** | **~29** | **~0.99** | **~2.5** |
+Verified MAE, RMSE, MAPE, and R² results are not available yet. The leakage-corrected notebooks could not be executed in the current Windows environment because its Application Control policy blocked a compiled `statsmodels` DLL. The existing scores were removed rather than presented as results from the corrected notebooks. Rerun both notebooks in an environment where the required libraries can load to generate comparable scores for Random Forest, XGBoost, Ensemble, and SARIMA on the shared test months and states.
 
 ---
 
